@@ -24,6 +24,30 @@
           "value": "该猜想问的是，任一满足所述正性和部分转置不变性条件的实线性映射，连续作用两次能否消除与任意实辅助系统的纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included on either factor. Zero and singular positive semidefinite inputs are allowed, and the zero output admits the empty sum.",
+        "correspondence": {
+          "conclusion": "The amplified square sends every real positive semidefinite bipartite input into the real separable cone for every positive auxiliary dimension.",
+          "correspondence": "Matrix-unit entries build the input-first Choi matrix. The two map applications on each fixed auxiliary block implement the amplified square, and a finite Kronecker sum implements separability.",
+          "definitions": "Sections 2 and 3 give positivity and the Choi test. Section 9.1 defines IPT, and Sections 6 and 8 define real separability and entanglement breaking.",
+          "hypotheses": "The map is a real-linear endomorphism in any positive dimension. Its Choi matrix is positive semidefinite and fixed by the first-factor partial transpose.",
+          "reviewer": "site-review-xpapXTMEHq1rlAT54s9r8dce3xvI8QhL4LVFWumH7ho",
+          "scope": "Page 24 gives the real and complex branches. This target fixes the real branch. Page 25 poses the separate equivalence question after Proposition 9.9.",
+          "source_statement": "The authors formulate both fields on page 24 of arXiv:2207.02510v2. This target expresses the real branch of Conjecture 9.7."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite matrices, linear maps, positive semidefiniteness and Kronecker products. Repository CI handles elaboration.",
+        "domains": "The objects are full real matrix algebras and real-linear maps. System and auxiliary dimensions range over positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "af8129e398dcb8453e6c67b411aaccdaf5d82b13ca44bd03f557a2b0ba9f32f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "945585f9e9761608ed8c26a10a9b1f41f188072b98442e01b6211a774f0af3dd"
+        },
+        "nonvacuity": "The scalar identity and diagonal projections give admissible maps. The input cone at every permitted size contains the identity and zero.",
+        "preparer": "site-publication-b4d36090b4c08458eb91f9a336c510a9844c3775",
+        "reviewer": "site-review-xpapXTMEHq1rlAT54s9r8dce3xvI8QhL4LVFWumH7ho",
+        "source_sha256": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805",
+        "target_digest": "658325109f728b0d42fe987d63e2fe288057ddbf6e9db03f584576ead8edcb59"
+      },
       "source": {
         "authors": [
           "Giulio Chiribella",
@@ -37,7 +61,7 @@
         "revision": "b4d36090b4c08458eb91f9a336c510a9844c3775",
         "sha256": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "658325109f728b0d42fe987d63e2fe288057ddbf6e9db03f584576ead8edcb59"
     }
   }
