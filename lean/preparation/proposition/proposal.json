@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$ and every real-linear map $\\Phi\\colon M_n(\\mathbb R)\\to M_n(\\mathbb R)$",
+      "id": "real-linear-endomorphisms",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    let M := Matrix (Fin n) (Fin n) ℝ\n    let choi : (M →ₗ[ℝ] M) → Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ :=\n      fun map a b => map (Matrix.single a.1 b.1 (1 : ℝ)) a.2 b.2\n    ∀ (Φ : M →ₗ[ℝ] M),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete positivity means that for every integer $s\\ge 1$ the amplification $\\Phi\\otimes\\mathrm{id}_{M_s(\\mathbb R)}$ preserves positive semidefiniteness and commutes with transposition. Equivalently, the Choi matrix\n$$\nC_\\Phi=\\sum_{i,j=1}^{n} E_{ij}\\otimes\\Phi(E_{ij})\n$$\nis positive semidefinite.",
+      "id": "complete-positivity",
+      "lean_fragment": "    let choi : (M →ₗ[ℝ] M) → Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ :=\n      fun map a b => map (Matrix.single a.1 b.1 (1 : ℝ)) a.2 b.2\n    ∀ (Φ : M →ₗ[ℝ] M),\n      (choi Φ).PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Invariance under partial transpose (IPT for a completely positive map) means\n$$\n(T_n\\otimes\\mathrm{id}_{M_n(\\mathbb R)})(C_\\Phi)=C_\\Phi,\\qquad T_n(X)=X^{\\mathsf T}.\n$$",
+      "id": "first-factor-partial-transpose",
+      "lean_fragment": "      (∀ a b : Fin n × Fin n,\n        choi Φ (b.1, a.2) (a.1, b.2) = choi Φ a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that $\\Phi^2=\\Phi\\circ\\Phi$ is real entanglement breaking.\n\nThat is, for every integer $r\\ge 1$ and every positive semidefinite $P\\in M_n(\\mathbb R)\\otimes M_r(\\mathbb R)$",
+      "id": "square-on-all-real-auxiliary-inputs",
+      "lean_fragment": "      ∀ (r : ℕ), 0 < r →\n        ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℝ), P.PosSemidef →\n          let image : Matrix (Fin n × Fin r) (Fin n × Fin r) ℝ :=\n            fun a b => Φ (Φ (fun i j => P (i, a.2) (j, b.2))) a.1 b.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist an integer $k\\ge 0$ and positive semidefinite matrices $A_j\\in M_n(\\mathbb R)$ and $B_j\\in M_r(\\mathbb R)$ for $1\\le j\\le k$ such that\n$$\n\\bigl((\\Phi\\circ\\Phi)\\otimes\\mathrm{id}_{M_r(\\mathbb R)}\\bigr)(P)=\\sum_{j=1}^{k} A_j\\otimes B_j .\n$$",
+      "id": "real-separable-cone",
+      "lean_fragment": "          ∃ (k : ℕ) (A : Fin k → M) (B : Fin k → Matrix (Fin r) (Fin r) ℝ),\n            (∀ t : Fin k, (A t).PosSemidef ∧ (B t).PosSemidef) ∧\n            image = Finset.univ.sum (fun t : Fin k =>\n              Matrix.kroneckerMap (fun x y : ℝ => x * y) (A t) (B t))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4d36090b4c08458eb91f9a336c510a9844c3775",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the real branch, applies the same map twice and quantifies all positive real auxiliary dimensions. It expresses complete positivity through a positive semidefinite Choi matrix and real separability through finite sums of tensor products of positive semidefinite real matrices.",
+      "credit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen, and Mizanur Rahaman formulated the real and complex versions of the conjecture for maps invariant under partial transpose. They credit Matthias Christandl with the motivating conjecture about complex maps with positive partial transpose.",
+      "motivation": "The direct real version of the positive partial transpose squared conjecture has a counterexample. The authors ask whether partial transpose invariance of the Choi matrix lets two successive applications of a map destroy entanglement with every real auxiliary system.",
+      "statement": "For every integer $n\\ge 1$ and every real-linear map $\\Phi\\colon M_n(\\mathbb R)\\to M_n(\\mathbb R)$ that is completely positive and has a Choi matrix invariant under partial transpose on its first tensor factor, prove that $\\Phi^2=\\Phi\\circ\\Phi$ is real entanglement breaking.\n\nThat is, for every integer $r\\ge 1$ and every positive semidefinite $P\\in M_n(\\mathbb R)\\otimes M_r(\\mathbb R)$, there exist an integer $k\\ge 0$ and positive semidefinite matrices $A_j\\in M_n(\\mathbb R)$ and $B_j\\in M_r(\\mathbb R)$ for $1\\le j\\le k$ such that\n$$\n\\bigl((\\Phi\\circ\\Phi)\\otimes\\mathrm{id}_{M_r(\\mathbb R)}\\bigr)(P)=\\sum_{j=1}^{k} A_j\\otimes B_j .\n$$",
+      "title": "Real IPT-squared conjecture"
+    },
+    "zh": {
+      "contribution": "形式化固定实数域分支，明确要求同一映射复合两次，并量化所有正维实辅助系统。完全正性用 Choi 矩阵半正定表示，实可分性用实半正定矩阵张量积的有限和表示。",
+      "credit": "Giulio Chiribella、Kenneth R. Davidson、Vern I. Paulsen 和 Mizanur Rahaman 提出部分转置不变映射平方猜想的实数域和复数域版本。论文将启发这一提问的复数域正部分转置平方猜想归于 Matthias Christandl。",
+      "motivation": "正部分转置平方猜想直接搬到实数域会遇到反例。作者转而要求 Choi 矩阵在部分转置下不变，并问同一映射连续作用两次，能否消除与任意实辅助系统的纠缠。",
+      "statement": "对每个正整数 $n$，设 $\\Phi\\colon M_n(\\mathbb R)\\to M_n(\\mathbb R)$ 为任意实线性完全正映射，其 Choi 矩阵在第一个张量因子上的部分转置下不变。证明 $\\Phi^2=\\Phi\\circ\\Phi$ 在实数域上破坏纠缠。\n\n具体地，对每个正整数 $r$ 和每个半正定矩阵 $P\\in M_n(\\mathbb R)\\otimes M_r(\\mathbb R)$，都存在整数 $k\\ge 0$，以及对每个 $1\\le j\\le k$ 的实半正定矩阵 $A_j\\in M_n(\\mathbb R)$ 和 $B_j\\in M_r(\\mathbb R)$，使得\n$$\n\\bigl((\\Phi\\circ\\Phi)\\otimes\\mathrm{id}_{M_r(\\mathbb R)}\\bigr)(P)=\\sum_{j=1}^{k} A_j\\otimes B_j .\n$$",
+      "title": "实数域 IPT 平方猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083953-CC47-RealInvariantUnderPartialTransposeSquaredConjecture",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included on either factor. Zero and singular positive semidefinite inputs are allowed, and the zero output admits the empty sum.",
+    "correspondence": {
+      "conclusion": "The amplified square sends every real positive semidefinite bipartite input into the real separable cone for every positive auxiliary dimension.",
+      "correspondence": "Matrix-unit entries build the input-first Choi matrix. The two map applications on each fixed auxiliary block implement the amplified square, and a finite Kronecker sum implements separability.",
+      "definitions": "Sections 2 and 3 give positivity and the Choi test. Section 9.1 defines IPT, and Sections 6 and 8 define real separability and entanglement breaking.",
+      "hypotheses": "The map is a real-linear endomorphism in any positive dimension. Its Choi matrix is positive semidefinite and fixed by the first-factor partial transpose.",
+      "reviewer": "site-review-xpapXTMEHq1rlAT54s9r8dce3xvI8QhL4LVFWumH7ho",
+      "scope": "Page 24 gives the real and complex branches. This target fixes the real branch. Page 25 poses the separate equivalence question after Proposition 9.9.",
+      "source_statement": "The authors formulate both fields on page 24 of arXiv:2207.02510v2. This target expresses the real branch of Conjecture 9.7."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite matrices, linear maps, positive semidefiniteness and Kronecker products. Repository CI handles elaboration.",
+    "domains": "The objects are full real matrix algebras and real-linear maps. System and auxiliary dimensions range over positive natural numbers.",
+    "nonvacuity": "The scalar identity and diagonal projections give admissible maps. The input cone at every permitted size contains the identity and zero.",
+    "preparer": "site-publication-b4d36090b4c08458eb91f9a336c510a9844c3775",
+    "reviewer": "site-review-xpapXTMEHq1rlAT54s9r8dce3xvI8QhL4LVFWumH7ho",
+    "source_sha256": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805",
+    "target_digest": "658325109f728b0d42fe987d63e2fe288057ddbf6e9db03f584576ead8edcb59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Chiribella",
+      "Kenneth R. Davidson",
+      "Vern I. Paulsen",
+      "Mizanur Rahaman"
+    ],
+    "locator": "Section Nine, subsection Two, page twenty-four of the arXiv version, the real case of Conjecture Nine dot Seven.",
+    "path": "README.md",
+    "prior_credit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen, and Mizanur Rahaman formulated this real conjecture. The paper credits Matthias Christandl with the motivating conjecture about maps with positive partial transpose over the complex numbers.",
+    "revision": "b4d36090b4c08458eb91f9a336c510a9844c3775",
+    "sha256": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805"
+  },
+  "source_digest": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805",
+  "sources": {
+    "README.md": {
+      "sha256": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    let M := Matrix (Fin n) (Fin n) ℝ\n    let choi : (M →ₗ[ℝ] M) → Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ :=\n      fun map a b => map (Matrix.single a.1 b.1 (1 : ℝ)) a.2 b.2\n    ∀ (Φ : M →ₗ[ℝ] M),\n      (choi Φ).PosSemidef →\n      (∀ a b : Fin n × Fin n,\n        choi Φ (b.1, a.2) (a.1, b.2) = choi Φ a b) →\n      ∀ (r : ℕ), 0 < r →\n        ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℝ), P.PosSemidef →\n          let image : Matrix (Fin n × Fin r) (Fin n × Fin r) ℝ :=\n            fun a b => Φ (Φ (fun i j => P (i, a.2) (j, b.2))) a.1 b.1\n          ∃ (k : ℕ) (A : Fin k → M) (B : Fin k → Matrix (Fin r) (Fin r) ℝ),\n            (∀ t : Fin k, (A t).PosSemidef ∧ (B t).PosSemidef) ∧\n            image = Finset.univ.sum (fun t : Fin k =>\n              Matrix.kroneckerMap (fun x y : ℝ => x * y) (A t) (B t))\n",
+    "state": "preparing",
+    "target_digest": "658325109f728b0d42fe987d63e2fe288057ddbf6e9db03f584576ead8edcb59"
+  },
+  "target_id": "proposition"
+}
