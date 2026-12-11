@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included as the smallest positive matrix dimension, under the paper’s matrix-size convention.",
+      "clause": "real-linear-endomorphisms",
+      "conclusion": "The consequent concerns each such map squared and its action in the presence of arbitrary real auxiliary systems.",
+      "definitions": "Matrices with row and column type Fin n represent the entire real square matrix algebra. The map type uses this same algebra on both sides.",
+      "dependencies": "Page 3 and Conjecture 9.7 on page 24 give the self-map scope. Mathlib supplies real linear maps on finite matrices.",
+      "hypotheses": "Positivity of the dimension gives the positive-dimensional domain. The subsequent Choi conditions specify which of the maps are IPT.",
+      "nonvacuity": "The scalar identity in dimension one has a nonzero positive semidefinite Choi matrix fixed by the required transpose.",
+      "quantifiers": "The universal quantifier ranges over every positive dimension and every real-linear endomorphism of the corresponding full matrix algebra.",
+      "scope_and_credit": "Chiribella, Davidson, Paulsen, and Rahaman explicitly formulate both scalar fields. This target fixes the real branch of their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Choi hypothesis permits singular matrices and zero. It uses the full positive semidefinite cone.",
+      "clause": "complete-positivity",
+      "conclusion": "By Lemma 3.1, the Choi quadratic form is tested on vectors of bounded Schmidt rank. Complete positivity tests all ranks and gives Choi positive semidefiniteness.",
+      "definitions": "The first row and column coordinates select the standard matrix unit. The Choi entry then reads the second coordinate pair in the image of that unit.",
+      "dependencies": "Section 2 on pages 3 and 4 supplies the adjoint condition. Section 3 and Lemma 3.1 on page 6 supply the Choi definition and equivalence.",
+      "hypotheses": "The paper requires cone preservation and commutation with adjoint. Over the reals this is commutation with transpose, encoded by self-adjointness of the Choi matrix.",
+      "nonvacuity": "The zero map satisfies this test in every dimension. The scalar identity is a nonzero example meeting both Choi conditions.",
+      "quantifiers": "The manuscript quantifies over all positive amplification dimensions. For each map Lean applies the equivalent test of Choi positive semidefiniteness.",
+      "scope_and_credit": "Complete positivity is the first part of the authors’ IPT hypothesis in the real branch of Conjecture 9.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial transpose is trivial in dimension one. In larger dimensions the equality tests every off-diagonal block on the first factor.",
+      "clause": "first-factor-partial-transpose",
+      "conclusion": "Together with complete positivity, the entrywise equality selects precisely the IPT maps defined in Section 9.1.",
+      "definitions": "The Lean equality swaps the first components of the Choi row and column and keeps their second components fixed, implementing the first tensor factor transpose.",
+      "dependencies": "Section 9.1 on page 21 gives the equality and Section 3 on page 6 fixes the Choi factor order.",
+      "hypotheses": "The Choi matrix must be positive semidefinite and must equal its first-factor partial transpose. The two requirements are imposed together.",
+      "nonvacuity": "The diagonal projection has a Choi sum of positive diagonal product projectors, fixed under the first-factor partial transpose.",
+      "quantifiers": "For the given map and size, the entrywise equality ranges over every pair of indices of the Choi matrix.",
+      "scope_and_credit": "The Choi matrix in the authors’ Example 9.6 changes under partial transpose. That example refutes the direct real PPT analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary dimension one recovers the ordinary squared-map action. The positive semidefinite inputs include zero and singular matrices.",
+      "clause": "square-on-all-real-auxiliary-inputs",
+      "conclusion": "The image is the amplified square of the endomorphism, with the auxiliary identity. This entire image is required to be real separable.",
+      "definitions": "For a fixed auxiliary row and column, the entries of the input form a block in the system algebra. The image applies the same map twice to the block.",
+      "dependencies": "Section 8 on page 18 specifies the auxiliary identity. Conjecture 9.7 on page 24 specifies the square of the given map.",
+      "hypotheses": "The auxiliary system has positive real dimension. The positive semidefinite input ranges over arbitrary rank and trace.",
+      "nonvacuity": "The identity in system dimension one is admissible and admits nonzero positive semidefinite inputs for each auxiliary dimension.",
+      "quantifiers": "After the map, Lean quantifies every positive auxiliary dimension and every real positive semidefinite input on the system and auxiliary product.",
+      "scope_and_credit": "The four authors state the exact second iterate in Conjecture 9.7. Their finite-power, idempotent and asymptotic results have separately stated scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural term count permits an empty sum. The manuscript’s indexing from one and Lean’s Fin index collect the same number of terms.",
+      "clause": "real-separable-cone",
+      "conclusion": "The equality asserts that the entire output belongs to the real separable cone, fulfilling the real entanglement-breaking conclusion.",
+      "definitions": "The real separable cone is the cone of finite sums of products of positive semidefinite matrices. Kronecker product with real multiplication represents the factors.",
+      "dependencies": "Section 6 on page 12 defines the cone. Section 8 on page 18 invokes it for every amplified output from a positive input.",
+      "hypotheses": "Each first factor has output-system size and each second factor has auxiliary size. Both use real coefficients and carry a positive semidefinite condition.",
+      "nonvacuity": "The cone contains zero and nonzero products of positive semidefinite matrices. The decomposition may depend on the particular input.",
+      "quantifiers": "The term count and both families are existential after all input data. Both factors are positive semidefinite for every selected term.",
+      "scope_and_credit": "The conclusion uses the real cone in the four authors’ conjecture. Page 25 independently asks for equivalence of the related conjecture statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "945585f9e9761608ed8c26a10a9b1f41f188072b98442e01b6211a774f0af3dd",
+  "repository": "lean4human/L4H-20261211-083953-CC47-RealInvariantUnderPartialTransposeSquaredConjecture",
+  "reviewer_operation": "site-review-xpapXTMEHq1rlAT54s9r8dce3xvI8QhL4LVFWumH7ho",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 9.7 on page 24 asks for the square of every real IPT endomorphism to be real entanglement breaking. Section 2 and Lemma 3.1 justify the Choi positivity encoding, and Section 9.1 fixes the first-factor transpose. Sections 6 and 8 specify the real auxiliary amplification and the positive tensor-sum cone. The five clauses cover the entire real branch, including all positive dimensions and all positive semidefinite inputs.",
+  "source_digest": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805",
+  "target_id": "proposition"
+}
