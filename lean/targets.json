@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083953-CC47-RealInvariantUnderPartialTransposeSquaredConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$ and every real-linear map $\\Phi\\colon M_n(\\mathbb R)\\to M_n(\\mathbb R)$ that is completely positive and has a Choi matrix invariant under partial transpose on its first tensor factor, prove that $\\Phi^2=\\Phi\\circ\\Phi$ is real entanglement breaking.\n\nThat is, for every integer $r\\ge 1$ and every positive semidefinite $P\\in M_n(\\mathbb R)\\otimes M_r(\\mathbb R)$, there exist an integer $k\\ge 0$ and positive semidefinite matrices $A_j\\in M_n(\\mathbb R)$ and $B_j\\in M_r(\\mathbb R)$ for $1\\le j\\le k$ such that\n$$\n\\bigl((\\Phi\\circ\\Phi)\\otimes\\mathrm{id}_{M_r(\\mathbb R)}\\bigr)(P)=\\sum_{j=1}^{k} A_j\\otimes B_j .\n$$",
+          "title": "Real IPT-squared conjecture",
+          "value": "The conjecture asks whether two successive applications of any real map satisfying the specified positivity and transpose invariance conditions destroy entanglement with every real auxiliary system."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $\\Phi\\colon M_n(\\mathbb R)\\to M_n(\\mathbb R)$ 为任意实线性完全正映射，其 Choi 矩阵在第一个张量因子上的部分转置下不变。证明 $\\Phi^2=\\Phi\\circ\\Phi$ 在实数域上破坏纠缠。\n\n具体地，对每个正整数 $r$ 和每个半正定矩阵 $P\\in M_n(\\mathbb R)\\otimes M_r(\\mathbb R)$，都存在整数 $k\\ge 0$，以及对每个 $1\\le j\\le k$ 的实半正定矩阵 $A_j\\in M_n(\\mathbb R)$ 和 $B_j\\in M_r(\\mathbb R)$，使得\n$$\n\\bigl((\\Phi\\circ\\Phi)\\otimes\\mathrm{id}_{M_r(\\mathbb R)}\\bigr)(P)=\\sum_{j=1}^{k} A_j\\otimes B_j .\n$$",
+          "title": "实数域 IPT 平方猜想",
+          "value": "该猜想问的是，任一满足所述正性和部分转置不变性条件的实线性映射，连续作用两次能否消除与任意实辅助系统的纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Chiribella",
+          "Kenneth R. Davidson",
+          "Vern I. Paulsen",
+          "Mizanur Rahaman"
+        ],
+        "locator": "Section Nine, subsection Two, page twenty-four of the arXiv version, the real case of Conjecture Nine dot Seven.",
+        "path": "README.md",
+        "prior_credit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen, and Mizanur Rahaman formulated this real conjecture. The paper credits Matthias Christandl with the motivating conjecture about maps with positive partial transpose over the complex numbers.",
+        "revision": "b4d36090b4c08458eb91f9a336c510a9844c3775",
+        "sha256": "88185d0e913c334cdd6bff8ecedb0f808886224e786b1e3ec0f43e7203493805"
+      },
+      "state": "preparing",
+      "target_digest": "658325109f728b0d42fe987d63e2fe288057ddbf6e9db03f584576ead8edcb59"
+    }
+  }
 }
